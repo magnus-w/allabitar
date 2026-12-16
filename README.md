@@ -28,7 +28,9 @@ Klicka **Öppna data.json** och navigera till repomappen. Välj `data.json`.
 Editorn har tre flikar:
 - **Programinfo** — poddnamn, tagline och hero-beskrivningen
 - **Senaste** — det senaste avsnittet (visas större överst)
-- **Avsnitt** — alla övriga avsnitt
+- **Avsnitt** — tidigare avsnitt
+
+När ett nytt avsnitt kommer: klicka **+ Nytt senaste avsnitt** på fliken Senaste. Det nuvarande avsnittet flyttas överst bland tidigare avsnitt, och fälten töms för det nya.
 
 Ändringar sparas automatiskt tillbaka till `data.json` efter 500 ms. `⌘S` sparar manuellt.
 

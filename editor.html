@@ -641,10 +641,18 @@
   }
 
   /* ── Latest Episode tab ── */
-  function LatestEpisodeTab({ data, onChange }) {
+  function LatestEpisodeTab({ data, onChange, onArchive }) {
+    const isEmpty = !data.title && !data.guest;
+    const archive = () => {
+      if (confirm(`Flytta "${data.title || data.guest}" till Tidigare avsnitt och börja på ett nytt senaste avsnitt?`)) onArchive();
+    };
     return (
       <div>
         <p className="section-title">Senaste avsnittet</p>
+        <div className="field">
+          <button className="btn btn-secondary" disabled={isEmpty} onClick={archive}>+ Nytt senaste avsnitt</button>
+          <p className="field-hint" style={{ marginTop: 6 }}>Flyttar avsnittet nedan till Tidigare avsnitt och tömmer fälten</p>
+        </div>
         <EpisodeFields ep={data} onChange={onChange} />
       </div>
     );
@@ -841,6 +849,11 @@
 
     const updateShow     = v => setData(d => ({ ...d, show: v }));
     const updateLatest   = v => setData(d => ({ ...d, latestEpisode: v }));
+    const archiveLatest  = () => setData(d => {
+      const fresh = newEpisode();
+      const { id, ...emptyLatest } = fresh;
+      return { ...d, latestEpisode: emptyLatest, episodes: [{ ...d.latestEpisode, id }, ...d.episodes] };
+    });
     const updateEpisodes = v => setData(d => ({ ...d, episodes: v }));
 
     const TABS = [
@@ -867,7 +880,7 @@
           <div className="editor-body">
             <ImageStore.Provider value={{ supported: hasFileAccess, fileOpen: !!fileName, repoDir, connect: connectRepo }}>
             {tab === 'show'     && <ShowInfoTab     data={data.show}          onChange={updateShow} />}
-            {tab === 'latest'   && <LatestEpisodeTab data={data.latestEpisode} onChange={updateLatest} />}
+            {tab === 'latest'   && <LatestEpisodeTab data={data.latestEpisode} onChange={updateLatest} onArchive={archiveLatest} />}
             {tab === 'episodes' && <EpisodesTab      episodes={data.episodes}  onChange={updateEpisodes} />}
             </ImageStore.Provider>
           </div>
