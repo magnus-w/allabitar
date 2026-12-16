@@ -34,7 +34,7 @@ Editorn har tre flikar:
 
 **5. Publicera**
 ```bash
-git add data.json
+git add data.json images
 git commit -m "Nytt avsnitt: Avsnitt 43 – Gästnamn"
 git push
 ```
@@ -45,12 +45,18 @@ GitHub Pages uppdateras inom ~30 sekunder.
 
 ## Lägga till bilder
 
-Lägg bildfilen i mappen `images/` i repot och referera till den i editorn som `images/filnamn.jpg`. Externa URL:er (https://…) fungerar också.
+Varje avsnitt kan ha en porträttbild av gästen. Använd en stående bild, gärna 4:5 och minst 1000 px bred, med lite luft runt huvudet. Bilden visas som den är, så gör den svartvit först.
+
+1. Öppna `data.json` i editorn och gå till avsnittet.
+2. Klicka **Anslut repomappen för att välja bild** och välj repomappen (en gång per session).
+3. Klicka **Välj bild**. Ligger bilden redan i `images/` används den som den är. Annars skalar editorn ner den och sparar en kopia där. Sökvägen fylls i automatiskt.
+
+Det går också att skriva en sökväg (`images/filnamn.jpg`) eller en extern URL (https://…) direkt i fältet.
+
+Bilden måste publiceras tillsammans med `data.json`:
 
 ```bash
-# Exempel
-cp ~/Downloads/ep43.jpg images/
-git add images/ep43.jpg
+git add data.json images
 git commit -m "Lägg till bild för avsnitt 43"
 git push
 ```

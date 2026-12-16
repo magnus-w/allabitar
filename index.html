@@ -190,15 +190,30 @@
     }
     .latest-card:hover { border-color: var(--text-muted); }
 
+    /* Guest portrait: to the left on wide screens, on top on mobile (see media query) */
+    .latest-card.has-image {
+      display: grid;
+      grid-template-columns: 32% minmax(0, 1fr);
+      align-items: start;
+    }
+    .latest-card.has-image .latest-body { grid-column: 2; grid-row: 1; }
     .card-image-slot {
-      display: none;
-      width: 100%;
-      aspect-ratio: 16 / 6;
+      grid-column: 1;
+      grid-row: 1;
+      aspect-ratio: 4 / 5;
+      margin: clamp(24px, 4vw, 44px) 0 clamp(24px, 4vw, 44px) clamp(24px, 4vw, 44px);
+      border-radius: 8px;
       background: var(--border);
       overflow: hidden;
     }
-    .card-image-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .card-image-slot.visible { display: block; }
+    .card-image-slot img,
+    .ep-card-image-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 20%;
+      display: block;
+    }
 
     .latest-body {
       padding: clamp(24px, 4vw, 44px);
@@ -272,14 +287,11 @@
     .episode-card:hover { border-color: var(--text-muted); }
 
     .ep-card-image-slot {
-      display: none;
       width: 100%;
-      aspect-ratio: 16 / 7;
+      aspect-ratio: 1;
       background: var(--border);
       overflow: hidden;
     }
-    .ep-card-image-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .ep-card-image-slot.visible { display: block; }
 
     .ep-card-body {
       padding: 22px 22px 20px;
@@ -337,6 +349,8 @@
 
     /* Uniform card design — section labels ("SENASTE AVSNITTET" / "ALLA AVSNITT")
        do the differentiating work; no need for visual size difference on mobile */
+    .latest-card.has-image { display: block; }
+    .card-image-slot { aspect-ratio: 1; margin: 0; border-radius: 0; }
     .ep-card-body   { padding: 24px 24px 22px; }
     .ep-num-serif   { font-size: 22px; }
     .ep-title       { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
@@ -423,6 +437,12 @@
     ).join('');
   }
 
+  function portrait(ep, slotClass, lazy) {
+    if (!ep.image) return '';
+    const alt = ep.guest ? `Porträtt av ${ep.guest}` : '';
+    return `<div class="${slotClass}"><img src="${esc(ep.image)}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''}></div>`;
+  }
+
   function platformLink(url, type) {
     if (!url) return '';
     const icon  = type === 'spotify' ? SPOTIFY_SVG : APPLE_SVG;
@@ -459,15 +479,14 @@
   }
 
   function renderLatestEpisode(ep) {
-    const hasImage = ep.image;
     document.getElementById('latest-section').innerHTML = `
       <section class="latest-section">
         <div class="container">
           <div class="section-header">
             <span class="label">Senaste avsnittet</span>
           </div>
-          <article class="latest-card">
-            ${hasImage ? `<div class="card-image-slot visible"><img src="${esc(ep.image)}" alt=""></div>` : ''}
+          <article class="latest-card${ep.image ? ' has-image' : ''}">
+            ${portrait(ep, 'card-image-slot', false)}
             <div class="latest-body">
               <div class="latest-label-row">
                 <span class="label">Avsnitt</span>
@@ -499,11 +518,10 @@
   }
 
   function renderEpisodeCard(ep) {
-    const hasImage = ep.image;
     const expandId = `expand-${esc(ep.id)}`;
     return `
       <article class="episode-card">
-        ${hasImage ? `<div class="ep-card-image-slot visible"><img src="${esc(ep.image)}" alt=""></div>` : ''}
+        ${portrait(ep, 'ep-card-image-slot', true)}
         <div class="ep-card-body">
           <div class="ep-label-row">
             <span class="label">Avs.</span>

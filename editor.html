@@ -232,15 +232,24 @@
       overflow: hidden;
       border: 1px solid var(--border);
       background: var(--border-subtle);
-      aspect-ratio: 16 / 7;
+      width: 160px;
+      aspect-ratio: 4 / 5;
       position: relative;
     }
     .image-preview img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: 50% 20%;
       display: block;
     }
+    .image-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .image-message { font-size: 12px; color: #dc2626; margin-bottom: 8px; }
     .image-preview-error {
       position: absolute;
       inset: 0;
@@ -479,20 +488,120 @@
     );
   }
 
+  /* ── Images: scale down and save in the repo's images/ folder ── */
+  const IMAGE_MAX_WIDTH = 1200;
+  const ImageStore = React.createContext(null);
+
+  function slugify(text) {
+    return (text || '').normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'gast';
+  }
+
+  async function toWebJpeg(file) {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, IMAGE_MAX_WIDTH / bitmap.width);
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff'; // transparent PNGs would otherwise turn black
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+    return new Promise((resolve, reject) =>
+      canvas.toBlob(b => b ? resolve(b) : reject(new Error('toBlob')), 'image/jpeg', 0.85));
+  }
+
+  // Never overwrite an existing image: anna-berg.jpg, anna-berg-2.jpg, …
+  async function freeFileName(dir, base) {
+    for (let n = 1; ; n++) {
+      const name = n === 1 ? `${base}.jpg` : `${base}-${n}.jpg`;
+      try { await dir.getFileHandle(name); }
+      catch (e) { if (e.name === 'NotFoundError') return name; throw e; }
+    }
+  }
+
+  async function saveImage(repoDir, file, guest) {
+    const dir = await repoDir.getDirectoryHandle('images', { create: true });
+    // Picked straight from images/: use that file as it is instead of making a copy
+    try {
+      const existing = await (await dir.getFileHandle(file.name)).getFile();
+      if (existing.size === file.size && existing.lastModified === file.lastModified) return `images/${file.name}`;
+    } catch (e) { if (e.name !== 'NotFoundError') throw e; }
+    const blob = await toWebJpeg(file);
+    const name = await freeFileName(dir, slugify(guest));
+    const writable = await (await dir.getFileHandle(name, { create: true })).createWritable();
+    await writable.write(blob);
+    await writable.close();
+    return `images/${name}`;
+  }
+
   /* ── Image field with preview ── */
-  function ImageField({ value, onChange }) {
-    const [error, setError] = React.useState(false);
-    const handleChange = v => { setError(false); onChange(v || null); };
+  function ImageField({ value, guest, onChange }) {
+    const store = React.useContext(ImageStore);
+    const [error, setError] = useState(false);
+    const [message, setMessage] = useState(null);
+    const [busy, setBusy] = useState(false);
+    const inputRef = useRef(null);
+    // Saving is async: use the latest onChange so text typed meanwhile isn't lost
+    const onChangeRef = useRef(onChange);
+    onChangeRef.current = onChange;
+    const handleChange = v => { setError(false); setMessage(null); onChangeRef.current(v || null); };
+
+    const connect = async () => {
+      setMessage(null);
+      try { await store.connect(); }
+      catch (e) {
+        if (e.name === 'AbortError') return;
+        console.error(e);
+        setMessage(e.userMessage || 'Kunde inte öppna mappen.');
+      }
+    };
+
+    const pick = async e => {
+      const file = e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      setBusy(true);
+      setMessage(null);
+      try { handleChange(await saveImage(store.repoDir, file, guest)); }
+      catch (err) {
+        console.error(err);
+        setMessage(err.name === 'InvalidStateError' || err.name === 'EncodingError'
+          ? 'Bildformatet kan inte läsas. Använd JPG, PNG eller WebP.'
+          : 'Bilden kunde inte sparas i images/.');
+      }
+      setBusy(false);
+    };
+
     return (
       <div className="field">
-        <label className="field-label">Bild</label>
-        <p className="field-hint">Extern URL (https://…) eller bildfil i repots images/-mapp (t.ex. images/avsnitt42.jpg)</p>
+        <label className="field-label">Porträttbild</label>
+        <p className="field-hint">Stående bild, gärna 4:5 och minst 1000 px bred.</p>
+        {store.supported && (
+          <div className="image-actions">
+            {store.repoDir ? (
+              <button className="btn btn-secondary" disabled={busy} onClick={() => inputRef.current.click()}>
+                {busy ? 'Sparar…' : value ? 'Byt bild' : 'Välj bild'}
+              </button>
+            ) : (
+              <button className="btn btn-secondary" disabled={!store.fileOpen} onClick={connect}>
+                {store.fileOpen ? 'Anslut repomappen för att välja bild' : 'Öppna data.json först'}
+              </button>
+            )}
+            {value && <button className="btn btn-secondary" disabled={busy} onClick={() => handleChange(null)}>Ta bort</button>}
+            <input ref={inputRef} type="file" accept="image/*" onChange={pick} style={{ display: 'none' }} />
+          </div>
+        )}
+        {message && <p className="image-message" role="alert">{message}</p>}
         <input
           type="text"
           value={value ?? ''}
           onChange={e => handleChange(e.target.value)}
           className="field-input"
-          placeholder="https://… eller images/filnamn.jpg"
+          aria-label="Sökväg till bild"
+          placeholder="images/filnamn.jpg eller https://…"
         />
         {value && (
           <div className="image-preview">
@@ -526,7 +635,7 @@
         </div>
         <Field label="Sammanfattning" hint="3–4 rader, alltid synlig" value={ep.summary} onChange={v => up('summary', v)} multiline rows={4} placeholder="Kort beskrivning av avsnittet…" />
         <Field label="Utökad beskrivning" hint="Visas vid expandering" value={ep.description} onChange={v => up('description', v)} multiline rows={6} placeholder="Längre text, kan ha styckebrytningar med blankrad…" />
-        <ImageField value={ep.image} onChange={v => up('image', v)} />
+        <ImageField value={ep.image} guest={ep.guest} onChange={v => up('image', v)} />
       </>
     );
   }
@@ -601,6 +710,7 @@
     const [previewOnline, setPreviewOnline] = useState(true);
     const [fileName, setFileName] = useState(null);
     const [saveStatus, setSaveStatus] = useState(null); // null | 'saving' | 'saved' | 'error'
+    const [repoDir, setRepoDir] = useState(null);
     const iframeRef = useRef(null);
     const fileHandleRef = useRef(null);
     const dataRef = useRef(data);
@@ -685,11 +795,26 @@
         const text = await file.text();
         setData(JSON.parse(text));
         fileHandleRef.current = handle;
+        setRepoDir(null);
         setFileName(handle.name);
         setSaveStatus(null);
       } catch (e) {
         if (e.name !== 'AbortError') { console.error(e); alert('Kunde inte öppna filen.'); }
       }
+    };
+
+    // Access to data.json alone doesn't allow saving images, so ask for the folder too
+    const connectRepo = async () => {
+      const dir = await window.showDirectoryPicker({ mode: 'readwrite', startIn: fileHandleRef.current });
+      let sameFile = false;
+      try { sameFile = await (await dir.getFileHandle('data.json')).isSameEntry(fileHandleRef.current); }
+      catch (e) { if (e.name !== 'NotFoundError') throw e; }
+      if (!sameFile) {
+        const err = new Error('Wrong folder');
+        err.userMessage = 'Fel mapp. Välj mappen där din öppnade data.json ligger.';
+        throw err;
+      }
+      setRepoDir(dir);
     };
 
     // Fallback: download for browsers without File System Access API
@@ -740,9 +865,11 @@
           </div>
 
           <div className="editor-body">
+            <ImageStore.Provider value={{ supported: hasFileAccess, fileOpen: !!fileName, repoDir, connect: connectRepo }}>
             {tab === 'show'     && <ShowInfoTab     data={data.show}          onChange={updateShow} />}
             {tab === 'latest'   && <LatestEpisodeTab data={data.latestEpisode} onChange={updateLatest} />}
             {tab === 'episodes' && <EpisodesTab      episodes={data.episodes}  onChange={updateEpisodes} />}
+            </ImageStore.Provider>
           </div>
 
           <div className="editor-foot">

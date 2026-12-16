@@ -13,7 +13,7 @@
     "appleMusicUrl": "https://podcasts.apple.com",
     "summary": "Vilka krav ställs på ledare nu när vi är mitt i det största tech-skiftet sen webben?",
     "description": "Jeanette Jäger, tidigare vd i UC och icke-exekutiv styrelseledamot i Telia, började sin karriär med att skriva en uppmärksammad bok om Internet. Och för två år sedan lade hon allt åt sidan för att ägna sig heltid åt att dyka djupare i AI. \n\nFrån ett ledningsperspektiv ser hon nu hur många nu fokuserar på felaktiga detaljfrågor och leverantörsval som inte kommer att vara relevanta ens om ett halvår. Istället hjälper hon ledningsgrupper att tänka kring hur de sätter upp de rätta ramarna, de rätta förutsättningarna för att organisationen ska kunna ta sig snabbare framåt.",
-    "image": null
+    "image": "images/jeanette-jager.jpg"
   },
   "episodes": [
     {
@@ -25,7 +25,7 @@
       "appleMusicUrl": "https://podcasts.apple.com",
       "summary": "Martin Ingvar, professor vid Karolinska Institutet och forskare i digitalisering inom vården, berättar varför regionerna misslyckas med sina vårdsystem.",
       "description": "Martin Ingvar, professor vid Karolinska Institutet och forskare i digitalisering inom vården, berättar varför regionerna misslyckas med sina vårdsystem.\n\nNej, de havererade Millenium-satsningarna i Västra Götaland och Skåne som kostat skattebetalarna många miljarder, beror inte på teknik eller dåliga leverantörer. Mest handlar det om inkompetenta beställare och ledningsfunktioner som inte tar sitt ansvar. Det säger Martin Ingvar, professorn och hjärnforskaren vid Karolinska Institutet.",
-      "image": null
+      "image": "images/martin2.jpg"
     },
     {
       "id": "ep040",
@@ -36,7 +36,7 @@
       "appleMusicUrl": "https://podcasts.apple.com",
       "summary": "Susanne Bergh - VD på HSB Riksförbund och tidigare ledare av digital transformation inom Länsförsäkringar  - vikten av att jobba hårt med kundperspektivet inom all form av digitalisering!",
       "description": "Susanne Bergh - VD på HSB Riksförbund och tidigare ledare av digital transformation inom Länsförsäkringar  - vikten av att jobba hårt med kundperspektivet inom all form av digitalisering!",
-      "image": null
+      "image": "images/susanne.jpg"
     }
   ]
 }
