@@ -2,17 +2,17 @@
   "show": {
     "name": "Alla Bitar",
     "tagline": "Podden om hur du som ledare verkligen ser till att misslyckas med digitala produkter",
-    "description": "Vi får dagligen läsa och höra om hur regioner som Skåne och Västra Götaland kastat bort miljarder i skattepengar på digitala projekt som de fått skrota. Hur kan det få hända? Hur går det till? Vad gör ledningen och vad, framför allt, görs inte? I traditionell media hamnar ofta skulden på konsulter, leverantörer och medarbetare. Men stämmer det verkligen? \n",
-    "expandedDescription": "All Bitar är podden där Svein Arne Östevik och Magnus Westerberg gräver djupare i en av de viktigaste samhällsfrågorna i vår digitala värld med fokus på ledarskapets roll och påverkan. Hur ser det egentligen ut i ledningsgrupperna och hur borde det se ut? Hur leder man en framgångsrik digitalisering, särskilt i traditionella branscher och offentlig sektor? \n\nHur kommer det sig att vi lever i en tid där AI har snabbat på utveckling med X10, samtidigt som till exempel Skolverket får lägga ner sin satsning på digitala, nationella prov efter sju års arbete? \n\nI Alla Bitar får du träffa erfarna och profilerade ledare från både näringsliv och offentlig verksamhet och höra vad de har att berätta. Och vad vi kan lära oss från dessa samtal för att få ut mer av det vi investerar i digitala satsningar? \n\nTanken är att både vi och våra lyssnare ska inspireras av och lära från våra gäster. "
+    "description": "Dagligen läser och hör vi om hur regioner som Skåne och Västra Götaland kastat bort miljarder i skattepengar på digitala projekt som de fått skrota. Hur kan det få hända? Och hur går det till? Vad gör ledningen och vad, framför allt, görs inte? Särskilt idag när det som tidigare tog år av utveckling kan gå så mycket snabbare med AI. Vilket å andra sidan gör det ännu viktigare att tänka rätt från början. Så vad är det som inte händer, men som borde, i ledningsgrupperna runt omkring oss?  \n",
+    "expandedDescription": "Alla Bitar är podden där Svein Arne Östevik och Magnus Westerberg gräver djupare i en av de viktigaste digitala, samhällsfrågorna. Hur ser det egentligen ut i ledningsgrupperna och hur borde det se ut? Hur leder man en framgångsrik digitalisering, särskilt i traditionella branscher och offentlig sektor? \n\nHur kommer det sig att vi lever i en tid där AI har snabbat på utveckling med minst X10, samtidigt som till exempel Skolverket får lägga ner sin satsning på digitala, nationella prov efter sju års arbete? \n\nI Alla Bitar får du träffa erfarna och profilerade ledare från både näringsliv och offentlig verksamhet och höra deras erfarnheter. Vad kan vi lära oss för att få ut mer av det vi investerar i digitala satsningar? "
   },
   "latestEpisode": {
-    "number": "03",
+    "number": "01",
     "title": "Hur tackla utmaningarna med att införa AI?",
     "guest": "Jeanette Jäger",
     "spotifyUrl": "https://open.spotify.com",
     "appleMusicUrl": "https://podcasts.apple.com",
     "summary": "Vilka krav ställs nu på ledare när vi mitt i det största tech-skiftet sen webben - införandet av AI?",
-    "description": "Jeanette Jäger - digitaliseringsexpert med flera VD uppdrag i bagaget - vilka krav sätts idag på ledare som igen står framför ett nytt omfattande techskifte - införande av AI?",
+    "description": "Jeanette Jäger, tidigare vd i UC och icke-exekutiv styrelseledamot i Telia, började sin karriär med att skriva en uppmärksammad bok om Internet. Och för två år sedan lade hon allt åt sidan för att ägna sig heltid åt att dyka djupare i AI. \n\nFrån ett ledningsperspektiv ser hon nu hur många nu fokuserar på felaktiga detaljfrågor och leverantörsval som inte kommer att vara relevanta ens om ett halvår. Istället hjälper hon ledningsgrupper att tänka kring hur de sätter upp de rätta ramarna, de rätta förutsättningarna för att organisationen ska kunna ta sig snabbare framåt.",
     "image": null
   },
   "episodes": [
@@ -24,7 +24,7 @@
       "spotifyUrl": "https://open.spotify.com",
       "appleMusicUrl": "https://podcasts.apple.com",
       "summary": "Martin Ingvar, professor vid Karolinska Institutet och forskare i digitalisering inom vården, Har en lång berättar varför regionerna misslyckas med sina vårdsystem.",
-      "description": "Martin Ingvar, professor vid Karolinska Institutet och forskare i digitalisering inom vården, Har en lång berättar varför regionerna misslyckas med sina vårdsystem.",
+      "description": "Martin Ingvar, professor vid Karolinska Institutet och forskare i digitalisering inom vården, berättar varför regionerna misslyckas med sina vårdsystem.\n\nNej, de havererade Millenium-satsningarna i Västra Götaland och Skåne som kostat skattebetalarna många miljarder, beror inte på teknik eller dåliga leverantörer. Mest handlar det om inkompetenta beställare och ledningsfunktioner som inte tar sitt ansvar. Det säger Martin Ingvar, professorn och hjärnforskaren vid Karolinska Institutet.",
       "image": null
     },
     {
