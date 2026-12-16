@@ -347,7 +347,7 @@
     /* Tagline: step up to medium weight so it reads distinct from the body copy below */
     .show-tagline { font-weight: 500; }
 
-    /* Uniform card design — section labels ("SENASTE AVSNITTET" / "ALLA AVSNITT")
+    /* Uniform card design — section labels ("SENASTE AVSNITTET" / "TIDIGARE AVSNITT")
        do the differentiating work; no need for visual size difference on mobile */
     .latest-card.has-image { display: block; }
     .card-image-slot { aspect-ratio: 1; margin: 0; border-radius: 0; }
@@ -557,7 +557,7 @@
     document.getElementById('episodes-section').innerHTML = `
       <section class="episodes-section">
         <div class="container">
-          ${episodes.length ? `<div class="section-header"><span class="label">Alla avsnitt</span></div>` : ''}
+          ${episodes.length ? `<div class="section-header"><span class="label">Tidigare avsnitt</span></div>` : ''}
           ${grid}
         </div>
       </section>
