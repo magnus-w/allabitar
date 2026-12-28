@@ -241,7 +241,7 @@
       border: 1px solid var(--border);
       background: var(--border-subtle);
       width: 160px;
-      aspect-ratio: 4 / 5;
+      aspect-ratio: 1;
       position: relative;
     }
     .image-preview img {
@@ -585,8 +585,8 @@
 
     return (
       <div className="field">
-        <label className="field-label">Porträttbild</label>
-        <p className="field-hint">Stående bild, gärna 4:5 och minst 1000 px bred.</p>
+        <label className="field-label">Avsnittsomslag</label>
+        <p className="field-hint">Kvadratisk bild, 1200 × 1200 px.</p>
         {store.supported && (
           <div className="image-actions">
             {store.repoDir ? (

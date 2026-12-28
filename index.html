@@ -190,7 +190,7 @@
     }
     .latest-card:hover { border-color: var(--text-muted); }
 
-    /* Guest portrait: to the left on wide screens, on top on mobile (see media query) */
+    /* Episode cover: to the left on wide screens, on top on mobile (see media query) */
     .latest-card.has-image {
       display: grid;
       grid-template-columns: 32% minmax(0, 1fr);
@@ -200,7 +200,7 @@
     .card-image-slot {
       grid-column: 1;
       grid-row: 1;
-      aspect-ratio: 4 / 5;
+      aspect-ratio: 1;
       margin: clamp(24px, 4vw, 44px) 0 clamp(24px, 4vw, 44px) clamp(24px, 4vw, 44px);
       border-radius: 8px;
       background: var(--border);
@@ -439,7 +439,7 @@
 
   function portrait(ep, slotClass, lazy) {
     if (!ep.image) return '';
-    const alt = ep.guest ? `Porträtt av ${ep.guest}` : '';
+    const alt = ep.guest ? `Avsnittsomslag med ${ep.guest}` : '';
     return `<div class="${slotClass}"><img src="${esc(ep.image)}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''}></div>`;
   }
 

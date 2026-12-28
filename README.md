@@ -47,7 +47,12 @@ GitHub Pages uppdateras inom ~30 sekunder.
 
 ## Lägga till bilder
 
-Varje avsnitt kan ha en porträttbild av gästen. Använd en stående bild, gärna 4:5 och minst 1000 px bred, med lite luft runt huvudet. Bilden visas som den är, så gör den svartvit först.
+Varje avsnitt har ett kvadratiskt omslag, samma bild som i poddapparna: gästens porträtt i svartvitt med namnet och Alla Bitar-logotypen nederst.
+
+- **Till sajten:** 1200 × 1200 px, JPG. Döp filen till `avsnitt-NN-fornamn-efternamn.jpg`.
+- **Till poddplattformarna:** 3000 × 3000 px, JPG. Den versionen behöver inte ligga i repot.
+
+Bilden visas som den är. Bilder som inte är kvadratiska beskärs.
 
 1. Öppna `data.json` i editorn och gå till avsnittet.
 2. Klicka **Anslut repomappen för att välja bild** och välj repomappen (en gång per session).
