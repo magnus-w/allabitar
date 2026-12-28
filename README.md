@@ -79,6 +79,15 @@ Varje avsnitt har tre fält i editorn. Ett tomt fält döljer spelaren eller kna
 
 ---
 
+## Dela länken
+
+- **`allabitar.se`** visar en kvadratisk bild i förhandsvisningen (`images/delningsbild.jpg`). Använd den i iMessage och liknande.
+- **`allabitar.se/lyssna`** visar en liggande bild (`images/delningsbild-liggande.jpg`) och skickar besökaren vidare till startsidan. Använd den på LinkedIn.
+
+Texten i förhandsvisningen ligger i `<head>` i `index.html` och `lyssna/index.html`, inte i `data.json`. Ändra den där om taglinen ändras.
+
+---
+
 ## Förhandsgranskning med live preview
 
 Om du vill se en live-preview av sajten medan du redigerar behöver du starta en lokal server:
