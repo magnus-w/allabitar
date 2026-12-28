@@ -70,6 +70,15 @@ git push
 
 ---
 
+## Lyssna-länkar och spelare
+
+Varje avsnitt har tre fält i editorn. Ett tomt fält döljer spelaren eller knappen på sajten.
+
+- **Acast-spelare:** klistra in avsnittets länk (`https://shows.acast.com/alla-bitar/episodes/…`) eller inbäddningskoden från Acast. Färgerna läggs på automatiskt.
+- **Spotify-länk** och **Apple Podcasts-länk:** länken till avsnittet i respektive tjänst.
+
+---
+
 ## Förhandsgranskning med live preview
 
 Om du vill se en live-preview av sajten medan du redigerar behöver du starta en lokal server:

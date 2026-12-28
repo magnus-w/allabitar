@@ -460,12 +460,12 @@
 
   const EMPTY_DATA = {
     show: { name: 'Alla Bitar', tagline: '', description: '', expandedDescription: '' },
-    latestEpisode: { number: '', title: '', guest: '', spotifyUrl: '', appleMusicUrl: '', summary: '', description: '', image: null },
+    latestEpisode: { number: '', title: '', guest: '', acastUrl: '', spotifyUrl: '', appleMusicUrl: '', summary: '', description: '', image: null },
     episodes: []
   };
 
   function newEpisode() {
-    return { id: `ep${Date.now()}`, number: '', title: '', guest: '', spotifyUrl: '', appleMusicUrl: '', summary: '', description: '', image: null };
+    return { id: `ep${Date.now()}`, number: '', title: '', guest: '', acastUrl: '', spotifyUrl: '', appleMusicUrl: '', summary: '', description: '', image: null };
   }
 
   /* ── Field components ── */
@@ -637,9 +637,10 @@
           <Field label="Gäst" value={ep.guest} onChange={v => up('guest', v)} placeholder="Förnamn Efternamn" />
         </div>
         <Field label="Titel" value={ep.title} onChange={v => up('title', v)} placeholder="Episodens titel" />
+        <Field label="Acast-spelare" hint="Klistra in avsnittets länk eller inbäddningskod från Acast. Tomt fält döljer spelaren." value={ep.acastUrl} onChange={v => up('acastUrl', v)} placeholder="https://shows.acast.com/alla-bitar/episodes/…" />
         <div className="field-row">
-          <Field label="Spotify-länk" value={ep.spotifyUrl} onChange={v => up('spotifyUrl', v)} placeholder="https://open.spotify.com/episode/…" />
-          <Field label="Apple Podcasts-länk" value={ep.appleMusicUrl} onChange={v => up('appleMusicUrl', v)} placeholder="https://podcasts.apple.com/…" />
+          <Field label="Spotify-länk" hint="Tomt fält döljer knappen." value={ep.spotifyUrl} onChange={v => up('spotifyUrl', v)} placeholder="https://open.spotify.com/episode/…" />
+          <Field label="Apple Podcasts-länk" hint="Tomt fält döljer knappen." value={ep.appleMusicUrl} onChange={v => up('appleMusicUrl', v)} placeholder="https://podcasts.apple.com/…" />
         </div>
         <Field label="Sammanfattning" hint="3–4 rader, alltid synlig" value={ep.summary} onChange={v => up('summary', v)} multiline rows={4} placeholder="Kort beskrivning av avsnittet…" />
         <Field label="Utökad beskrivning" hint="Visas vid expandering" value={ep.description} onChange={v => up('description', v)} multiline rows={6} placeholder="Längre text, kan ha styckebrytningar med blankrad…" />

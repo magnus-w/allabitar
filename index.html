@@ -86,6 +86,16 @@
     }
     .expand-btn.open .arrow { transform: rotate(180deg); }
 
+    /* ── Acast player ── */
+    .acast-player {
+      display: block;
+      width: 100%;
+      height: 110px;
+      border: 0;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
     /* ── Platform links ── */
     .platform-links {
       display: flex;
@@ -443,6 +453,21 @@
     return `<div class="${slotClass}"><img src="${esc(ep.image)}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''}></div>`;
   }
 
+  // Accepts an Acast episode link or embed code. The show ID is fixed; only the episode ID is read.
+  const ACAST_SHOW = '6b326a2e70827df211bb0fcc';
+  const ACAST_STYLE = 'bgColor=1E2922&accentColor=EB9673&secondaryColor=ffffff&feed=false';
+
+  function acastPlayer(ep) {
+    const id = (String(ep.acastUrl ?? '').match(/[0-9a-f]{24}/g) || []).find(x => x !== ACAST_SHOW);
+    if (!id) return '';
+    return `<iframe class="acast-player" src="https://embed.acast.com/$/${ACAST_SHOW}/${id}?${ACAST_STYLE}" title="Lyssna på ${esc(ep.title)}" loading="lazy" allow="autoplay"></iframe>`;
+  }
+
+  function platformLinks(ep) {
+    const links = platformLink(ep.spotifyUrl, 'spotify') + platformLink(ep.appleMusicUrl, 'apple');
+    return links ? `<div class="platform-links">${links}</div>` : '';
+  }
+
   function platformLink(url, type) {
     if (!url) return '';
     const icon  = type === 'spotify' ? SPOTIFY_SVG : APPLE_SVG;
@@ -493,10 +518,8 @@
               </div>
               <h2 class="latest-title">${esc(ep.title)}</h2>
               <p class="latest-guest">${esc(ep.guest)}</p>
-              <div class="platform-links">
-                ${platformLink(ep.spotifyUrl, 'spotify')}
-                ${platformLink(ep.appleMusicUrl, 'apple')}
-              </div>
+              ${acastPlayer(ep)}
+              ${platformLinks(ep)}
               <p class="latest-summary">${esc(ep.summary)}</p>
               ${ep.description ? `
                 <button class="expand-btn" data-target="latest-expand" aria-expanded="false">
@@ -528,10 +551,8 @@
           </div>
           <h3 class="ep-title">${esc(ep.title)}</h3>
           <p class="ep-guest">${esc(ep.guest)}</p>
-          <div class="platform-links">
-            ${platformLink(ep.spotifyUrl, 'spotify')}
-            ${platformLink(ep.appleMusicUrl, 'apple')}
-          </div>
+          ${acastPlayer(ep)}
+          ${platformLinks(ep)}
           <p class="ep-summary">${esc(ep.summary)}</p>
           ${ep.description ? `
             <button class="expand-btn" data-target="${expandId}" aria-expanded="false">
